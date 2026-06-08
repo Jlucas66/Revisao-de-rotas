@@ -1,0 +1,314 @@
+{
+  "info": {
+    "_postman_id": "togetherback-uc27-participantes",
+    "name": "Together - UC27 Visualizar Participantes da Rota",
+    "description": "Testes da API de Visualização de Participantes da Rota com validações de segurança e privacidade",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1️⃣ Listar Participantes - Sucesso",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response contém items array', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('items');",
+              "    pm.expect(jsonData.items).to.be.an('array');",
+              "});",
+              "",
+              "pm.test('Cada item tem campos obrigatórios', function () {",
+              "    var jsonData = pm.response.json();",
+              "    jsonData.items.forEach(function(participante) {",
+              "        pm.expect(participante).to.have.property('participacaoId');",
+              "        pm.expect(participante).to.have.property('usuariaId');",
+              "        pm.expect(participante).to.have.property('nome');",
+              "        pm.expect(participante).to.have.property('ehAdmin');",
+              "        pm.expect(participante).to.have.property('status');",
+              "    });",
+              "});",
+              "",
+              "pm.test('Administradora identificada corretamente', function () {",
+              "    var jsonData = pm.response.json();",
+              "    var admin = jsonData.items.find(p => p.ehAdmin === true);",
+              "    pm.expect(admin).to.exist;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/routes/{{rota_id}}/participants",
+          "host": ["{{base_url}}"],
+          "path": ["routes", "{{rota_id}}", "participants"]
+        },
+        "description": "Lista todos os participantes ativos de uma rota onde a usuária autenticada participa"
+      }
+    },
+    {
+      "name": "2️⃣ Listar Participantes - Única Participante",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Array items vazio', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.items.length).to.equal(0);",
+              "});",
+              "",
+              "pm.test('Mensagem correta: única participante', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.mensagem).to.equal('Você é a única participante desta rota');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/routes/{{rota_id_unica}}/participants",
+          "host": ["{{base_url}}"],
+          "path": ["routes", "{{rota_id_unica}}", "participants"]
+        },
+        "description": "Testa resposta quando há apenas uma participante na rota (a própria usuária)"
+      }
+    },
+    {
+      "name": "3️⃣ Listar Participantes - Foto Oculta por Privacidade",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Foto oculta quando visibilidade=NINGUÉM', function () {",
+              "    var jsonData = pm.response.json();",
+              "    var participanteComFotoOculta = jsonData.items.find(p => p.nome === 'Usuária com Privacidade');",
+              "    pm.expect(participanteComFotoOculta.fotoPerfil).to.be.null;",
+              "});",
+              "",
+              "pm.test('Foto visível quando permitida', function () {",
+              "    var jsonData = pm.response.json();",
+              "    var participanteComFoto = jsonData.items.find(p => p.nome !== 'Usuária com Privacidade');",
+              "    if (participanteComFoto) {",
+              "        pm.expect(participanteComFoto.fotoPerfil).to.exist;",
+              "    }",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/routes/{{rota_id}}/participants",
+          "host": ["{{base_url}}"],
+          "path": ["routes", "{{rota_id}}", "participants"]
+        },
+        "description": "Valida que fotos privadas não são retornadas (visibilidade=NINGUÉM)"
+      }
+    },
+    {
+      "name": "4️⃣ Listar Participantes - Sem Token JWT",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 401 Unauthorized', function () {",
+              "    pm.response.to.have.status(401);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/routes/{{rota_id}}/participants",
+          "host": ["{{base_url}}"],
+          "path": ["routes", "{{rota_id}}", "participants"]
+        },
+        "description": "Valida que autenticação JWT é obrigatória"
+      }
+    },
+    {
+      "name": "5️⃣ Listar Participantes - Rota Inexistente",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 404 Not Found', function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "",
+              "pm.test('Mensagem: rota não encontrada', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.message).to.include('não encontrada');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/routes/rota-inexistente-12345/participants",
+          "host": ["{{base_url}}"],
+          "path": ["routes", "rota-inexistente-12345", "participants"]
+        },
+        "description": "Valida tratamento de rota inexistente"
+      }
+    },
+    {
+      "name": "6️⃣ Listar Participantes - Dados Sensíveis Não Expostos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Telefone não retornado', function () {",
+              "    var jsonData = pm.response.json();",
+              "    jsonData.items.forEach(function(participante) {",
+              "        pm.expect(participante).to.not.have.property('telefone');",
+              "        pm.expect(participante).to.not.have.property('email');",
+              "        pm.expect(participante).to.not.have.property('cpf');",
+              "    });",
+              "});",
+              "",
+              "pm.test('Apenas campos permitidos: participacaoId, usuariaId, nome, fotoPerfil, ehAdmin, status', function () {",
+              "    var jsonData = pm.response.json();",
+              "    var camposEsperados = ['participacaoId', 'usuariaId', 'nome', 'fotoPerfil', 'ehAdmin', 'status'];",
+              "    jsonData.items.forEach(function(participante) {",
+              "        Object.keys(participante).forEach(function(campo) {",
+              "            pm.expect(camposEsperados).to.include(campo);",
+              "        });",
+              "    });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/routes/{{rota_id}}/participants",
+          "host": ["{{base_url}}"],
+          "path": ["routes", "{{rota_id}}", "participants"]
+        },
+        "description": "Valida que dados sensíveis (telefone, email, CPF) não são expostos na resposta"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "jwt_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "rota_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "rota_id_unica",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

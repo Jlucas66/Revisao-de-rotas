@@ -1,0 +1,357 @@
+{
+  "info": {
+    "_postman_id": "togetherback-uc27-setup-completo",
+    "name": "Together - UC27 Setup Completo",
+    "description": "Setup completo para testar UC27: autenticação, criação de rota, adição de participantes e preparação de dados",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "🔐 1. Fazer Login - Usuária 1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 - Login bem-sucedido', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response contém token', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('token');",
+              "});",
+              "",
+              "pm.test('Salvar token em jwt_token', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.environment.set('jwt_token', jsonData.token);",
+              "    pm.environment.set('usuario1_id', jsonData.usuariaId);",
+              "    console.log('✅ jwt_token e usuario1_id salvos');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"usuario1@test.com\",\n  \"senha\": \"Senha123!\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/auth/login",
+          "host": ["{{base_url}}"],
+          "path": ["auth", "login"]
+        },
+        "description": "Faz login da primeira usuária e salva o token JWT"
+      }
+    },
+    {
+      "name": "🔐 2. Fazer Login - Usuária 2",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 - Login bem-sucedido', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response contém token', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('token');",
+              "});",
+              "",
+              "pm.test('Salvar token em jwt_token_usuario2', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.environment.set('jwt_token_usuario2', jsonData.token);",
+              "    pm.environment.set('usuario2_id', jsonData.usuariaId);",
+              "    console.log('✅ jwt_token_usuario2 e usuario2_id salvos');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"usuario2@test.com\",\n  \"senha\": \"Senha123!\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/auth/login",
+          "host": ["{{base_url}}"],
+          "path": ["auth", "login"]
+        },
+        "description": "Faz login da segunda usuária e salva o token JWT"
+      }
+    },
+    {
+      "name": "🚗 3. Criar Rota Com Participantes",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 - Rota Criada', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response contém ID da rota', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('id');",
+              "});",
+              "",
+              "pm.test('Salvar rota_id em variável', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.environment.set('rota_id', jsonData.id);",
+              "    console.log('✅ rota_id salvo:', jsonData.id);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Rota UC27 Teste\",\n  \"origemLatitude\": -23.5505,\n  \"origemLongitude\": -46.6333,\n  \"destinoLatitude\": -23.5600,\n  \"destinoLongitude\": -46.6400,\n  \"horarioPartida\": \"2026-05-25T14:00:00-03:00\",\n  \"visibilidade\": \"ABERTA\",\n  \"pontoEncontro\": {\n    \"nomeLocal\": \"Praça da República\",\n    \"latitude\": -23.5530,\n    \"longitude\": -46.6375\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/routes",
+          "host": ["{{base_url}}"],
+          "path": ["routes"]
+        },
+        "description": "Cria uma nova rota com ponto de encontro obrigatório"
+      }
+    },
+    {
+      "name": "👥 4. Adicionar Usuária 2 na Rota",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 - Usuária 2 adicionada', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Status deve ser NO_ROTA', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.statusParticipacao).to.equal('NO_ROTA');",
+              "});",
+              "",
+              "pm.test('Confirma participaction criada', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('participacaoId');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token_usuario2}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": {
+          "raw": "{{base_url}}/routes/{{rota_id}}/join",
+          "host": ["{{base_url}}"],
+          "path": ["routes", "{{rota_id}}", "join"]
+        },
+        "description": "Adiciona a segunda usuária como participante da rota"
+      }
+    },
+    {
+      "name": "🚗 5. Criar Rota Única (Sem Outros Participantes)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 - Rota Criada', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Salvar rota_id_unica', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.environment.set('rota_id_unica', jsonData.id);",
+              "    console.log('✅ rota_id_unica salvo:', jsonData.id);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Rota Única - Sem Participantes\",\n  \"origemLatitude\": -23.5505,\n  \"origemLongitude\": -46.6333,\n  \"destinoLatitude\": -23.5600,\n  \"destinoLongitude\": -46.6400,\n  \"horarioPartida\": \"2026-05-25T15:00:00-03:00\",\n  \"visibilidade\": \"ABERTA\",\n  \"pontoEncontro\": {\n    \"nomeLocal\": \"Estação Sé\",\n    \"latitude\": -23.5567,\n    \"longitude\": -46.6350\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/routes",
+          "host": ["{{base_url}}"],
+          "path": ["routes"]
+        },
+        "description": "Cria uma segunda rota com apenas a usuária 1, para testar mensagem de única participante"
+      }
+    },
+    {
+      "name": "✅ Verificar Setup - Listar Participantes",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Rota tem 2 participantes', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.items.length).to.equal(2);",
+              "});",
+              "",
+              "pm.test('Uma participante é administradora', function () {",
+              "    var jsonData = pm.response.json();",
+              "    var admin = jsonData.items.find(p => p.ehAdmin === true);",
+              "    pm.expect(admin).to.exist;",
+              "});",
+              "",
+              "pm.test('Ambas participantes têm status NO_ROTA', function () {",
+              "    var jsonData = pm.response.json();",
+              "    jsonData.items.forEach(function(p) {",
+              "        pm.expect(p.status).to.equal('NO_ROTA');",
+              "    });",
+              "});",
+              "",
+              "pm.test('✅ Setup concluído com sucesso!', function () {",
+              "    console.log('');",
+              "    console.log('════════════════════════════════');",
+              "    console.log('✅ SETUP CONCLUÍDO COM SUCESSO!');",
+              "    console.log('════════════════════════════════');",
+              "    console.log('Variáveis prontas:');",
+              "    console.log('  - jwt_token (Usuária 1)');",
+              "    console.log('  - jwt_token_usuario2 (Usuária 2)');",
+              "    console.log('  - rota_id (Rota com 2 participantes)');",
+              "    console.log('  - rota_id_unica (Rota com 1 participante)');",
+              "    console.log('');",
+              "    console.log('Agora execute UC27_Visualizar_Participantes_Rota.postman_collection.json');",
+              "    console.log('════════════════════════════════');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/routes/{{rota_id}}/participants",
+          "host": ["{{base_url}}"],
+          "path": ["routes", "{{rota_id}}", "participants"]
+        },
+        "description": "Verifica se o setup foi bem-sucedido chamando UC27 na rota com participantes"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "jwt_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "jwt_token_usuario2",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "usuario1_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "usuario2_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "rota_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "rota_id_unica",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

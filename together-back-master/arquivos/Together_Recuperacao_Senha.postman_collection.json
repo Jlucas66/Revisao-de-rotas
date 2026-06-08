@@ -1,0 +1,446 @@
+{
+  "info": {
+    "_postman_id": "togetherback-recuperacao-senha",
+    "name": "Together - Recuperação de Senha (UC04)",
+    "description": "Testes da API de Recuperação de Senha com limites de segurança implementados",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1️⃣ Solicitar Código - Email Válido",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Response contém mensagem', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.mensagem).to.include('Código enviado');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/auth/forgot-password?email=usuario@example.com",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["auth", "forgot-password"],
+          "query": [
+            {
+              "key": "email",
+              "value": "usuario@example.com"
+            }
+          ]
+        },
+        "description": "Solicita um código de recuperação para email válido e cadastrado"
+      }
+    },
+    {
+      "name": "2️⃣ Solicitar Código - Email Inválido",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 400 (Bad Request)', function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "pm.test('Mensagem de erro: Email inválido', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.mensagem).to.include('E-mail inválido');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/auth/forgot-password?email=email-invalido",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["auth", "forgot-password"],
+          "query": [
+            {
+              "key": "email",
+              "value": "email-invalido"
+            }
+          ]
+        },
+        "description": "Tenta solicitar código com email em formato inválido"
+      }
+    },
+    {
+      "name": "3️⃣ Solicitar Código - Email Não Cadastrado",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 (Resposta genérica)', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Mensagem genérica (segurança)', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.mensagem).to.include('Código enviado');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/auth/forgot-password?email=naocadastrado@example.com",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["auth", "forgot-password"],
+          "query": [
+            {
+              "key": "email",
+              "value": "naocadastrado@example.com"
+            }
+          ]
+        },
+        "description": "Tenta solicitar código para email não cadastrado (retorna resposta genérica por segurança)"
+      }
+    },
+    {
+      "name": "4️⃣ Validar Código - Código Válido",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Response contém mensagem de sucesso', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.mensagem).to.include('validado com sucesso');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"usuario@example.com\",\n  \"codigo\": \"12345\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/auth/verify-code",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["auth", "verify-code"]
+        },
+        "description": "Valida um código válido (usar o código enviado no email)"
+      }
+    },
+    {
+      "name": "5️⃣ Validar Código - Código Inválido",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 400 (Bad Request)', function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "pm.test('Mensagem de erro: Código inválido', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.mensagem).to.include('Código inválido');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"usuario@example.com\",\n  \"codigo\": \"00000\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/auth/verify-code",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["auth", "verify-code"]
+        },
+        "description": "Tenta validar um código inválido"
+      }
+    },
+    {
+      "name": "6️⃣ Validar Código - 5 Tentativas (Limite Atingido)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 400 após múltiplas tentativas', function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "pm.test('Mensagem indicando limite de tentativas', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.mensagem).to.include('limite|tentativas');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"usuario@example.com\",\n  \"codigo\": \"00000\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/auth/verify-code",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["auth", "verify-code"]
+        },
+        "description": "Após 5 tentativas de validação com código inválido, solicitar novo código"
+      }
+    },
+    {
+      "name": "7️⃣ Redefinir Senha - Sucesso",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Response contém mensagem de sucesso', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.mensagem).to.include('redefinida com sucesso');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"usuario@example.com\",\n  \"codigo\": \"12345\",\n  \"novaSenha\": \"NovaSenha@123\",\n  \"confirmacaoSenha\": \"NovaSenha@123\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/auth/reset-password",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["auth", "reset-password"]
+        },
+        "description": "Redefine a senha com sucesso (senhas iguais, válidas e 8-40 caracteres)"
+      }
+    },
+    {
+      "name": "8️⃣ Redefinir Senha - Senhas Diferentes",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 400', function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "pm.test('Mensagem: Senhas diferentes', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.mensagem).to.include('diferentes');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"usuario@example.com\",\n  \"codigo\": \"12345\",\n  \"novaSenha\": \"NovaSenha@123\",\n  \"confirmacaoSenha\": \"OutraSenha456\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/auth/reset-password",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["auth", "reset-password"]
+        },
+        "description": "Tenta redefinir senha com confirmação diferente"
+      }
+    },
+    {
+      "name": "9️⃣ Redefinir Senha - Muito Curta",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 400', function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "pm.test('Mensagem: Senha fraca', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.mensagem).to.include('Formato de senha incorreto');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"usuario@example.com\",\n  \"codigo\": \"12345\",\n  \"novaSenha\": \"1234567\",\n  \"confirmacaoSenha\": \"1234567\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/auth/reset-password",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["auth", "reset-password"]
+        },
+        "description": "Tenta redefinir com senha menor que 8 caracteres"
+      }
+    },
+    {
+      "name": "🔟 Redefinir Senha - Muito Longa",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 400', function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "pm.test('Mensagem: Senha fraca', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.mensagem).to.include('Formato de senha incorreto');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"usuario@example.com\",\n  \"codigo\": \"12345\",\n  \"novaSenha\": \"12345678901234567890123456789012345678901\",\n  \"confirmacaoSenha\": \"12345678901234567890123456789012345678901\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/auth/reset-password",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["auth", "reset-password"]
+        },
+        "description": "Tenta redefinir com senha maior que 40 caracteres"
+      }
+    },
+    {
+      "name": "🔐 Login com Nova Senha (Validação Final)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Response contém token JWT', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('token');",
+              "    pm.environment.set('jwtToken', jsonData.token);",
+              "});",
+              "pm.test('Login bem-sucedido com nova senha', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.usuario).to.have.property('email');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"login\": \"usuario@example.com\",\n  \"senha\": \"NovaSenha@123\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/auth/login",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["auth", "login"]
+        },
+        "description": "Valida que a nova senha funciona no login"
+      }
+    }
+  ]
+}

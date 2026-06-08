@@ -1,0 +1,704 @@
+{
+  "info": {
+    "name": "Visibilidade - Configurações de Privacidade",
+    "description": "Testes para a funcionalidade de configuração de visibilidade/privacidade de perfil",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1 - Buscar Configurações Padrão",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/users/me/visibility-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "visibility-settings"
+          ]
+        },
+        "description": "Busca as configurações de visibilidade da usuária autenticada.\nSe não existir, retorna uma configuração padrão (conservadora):\n- visibilidadePerfil: RESTRITA (apenas amigas veem o perfil)\n- bio, foto, idade: AMIGAS (apenas amigas veem)\n- telefone: NINGUEM (nunca mostrar)\n- exibirAvaliacao: true\n- exibirConexoesComuns: true\n- exibirTrajetosCompartilhados: false\n- compartilharLocalizacaoImprecisa: true"
+      },
+      "response": []
+    },
+    {
+      "name": "2 - Atualizar para Perfil PÚBLICO",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"visibilidadePerfil\": \"PUBLICA\",\n  \"bio\": \"TODAS\",\n  \"foto\": \"TODAS\",\n  \"telefone\": \"NINGUEM\",\n  \"idade\": \"AMIGAS\",\n  \"exibirAvaliacao\": true,\n  \"exibirConexoesComuns\": true,\n  \"exibirTrajetosCompartilhados\": true,\n  \"compartilharLocalizacaoImprecisa\": true\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/users/me/visibility-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "visibility-settings"
+          ]
+        },
+        "description": "Atualiza o perfil para PÚBLICO:\n- Perfil visível para TODAS as usuárias\n- Bio e foto: visíveis para TODAS\n- Telefone: nunca mostrar (segurança)\n- Idade: visível apenas para amigas\n- Exibe avaliações, conexões comuns e trajetos compartilhados\n- Compartilha localização imprecisa para aparecer no mapa"
+      },
+      "response": []
+    },
+    {
+      "name": "3 - Atualizar para Perfil RESTRITO",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"visibilidadePerfil\": \"RESTRITA\",\n  \"bio\": \"AMIGAS\",\n  \"foto\": \"AMIGAS\",\n  \"telefone\": \"NINGUEM\",\n  \"idade\": \"AMIGAS\",\n  \"exibirAvaliacao\": true,\n  \"exibirConexoesComuns\": true,\n  \"exibirTrajetosCompartilhados\": false,\n  \"compartilharLocalizacaoImprecisa\": true\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/users/me/visibility-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "visibility-settings"
+          ]
+        },
+        "description": "Atualiza o perfil para RESTRITO:\n- Perfil visível apenas para AMIGAS (contatos conectados)\n- Bio, foto e idade: visíveis apenas para amigas\n- Telefone: nunca mostrar\n- Exibe avaliações e conexões comuns\n- Não exibe trajetos compartilhados\n- Compartilha localização imprecisa no mapa"
+      },
+      "response": []
+    },
+    {
+      "name": "4 - Atualizar para Perfil PRIVADO (Máxima Privacidade)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"visibilidadePerfil\": \"PRIVADA\",\n  \"bio\": \"NINGUEM\",\n  \"foto\": \"NINGUEM\",\n  \"telefone\": \"NINGUEM\",\n  \"idade\": \"NINGUEM\",\n  \"exibirAvaliacao\": false,\n  \"exibirConexoesComuns\": false,\n  \"exibirTrajetosCompartilhados\": false,\n  \"compartilharLocalizacaoImprecisa\": false\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/users/me/visibility-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "visibility-settings"
+          ]
+        },
+        "description": "Atualiza o perfil para PRIVADO (máxima privacidade):\n- Perfil invisível para outras usuárias\n- Nenhuma informação visível (bio, foto, idade, telefone)\n- Não exibe avaliações, conexões comuns ou trajetos\n- Não compartilha localização no mapa\n- Usuária fica \"invisível\" no app (privacidade total)"
+      },
+      "response": []
+    },
+    {
+      "name": "5 - Configuração Balanceada (Segurança/Privacidade)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"visibilidadePerfil\": \"RESTRITA\",\n  \"bio\": \"AMIGAS\",\n  \"foto\": \"TODAS\",\n  \"telefone\": \"NINGUEM\",\n  \"idade\": \"NINGUEM\",\n  \"exibirAvaliacao\": true,\n  \"exibirConexoesComuns\": false,\n  \"exibirTrajetosCompartilhados\": false,\n  \"compartilharLocalizacaoImprecisa\": true\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/users/me/visibility-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "visibility-settings"
+          ]
+        },
+        "description": "Configuração balanceada entre privacidade e interação:\n- Perfil restrito (amigas)\n- Foto pública (reconhecimento)\n- Bio apenas para amigas\n- Idade oculta (segurança)\n- Telefone nunca mostrado\n- Aparece no mapa (localização imprecisa)\n- Exibe avaliações mas não conexões\nIdeial para segurança pessoal mantendo presença social"
+      },
+      "response": []
+    },
+    {
+      "name": "6 - Compartilhar Localização - Ativado",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"visibilidadePerfil\": \"PUBLICA\",\n  \"bio\": \"TODAS\",\n  \"foto\": \"TODAS\",\n  \"telefone\": \"NINGUEM\",\n  \"idade\": \"TODAS\",\n  \"exibirAvaliacao\": true,\n  \"exibirConexoesComuns\": true,\n  \"exibirTrajetosCompartilhados\": true,\n  \"compartilharLocalizacaoImprecisa\": true\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/users/me/visibility-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "visibility-settings"
+          ]
+        },
+        "description": "ATIVADO: compartilharLocalizacaoImprecisa = true\n\nEfeito:\n- Usuária aparece no mapa com localização APROXIMADA\n- Nunca retorna coordenadas exatas (lat/lng precisos)\n- Retorna: raio, região ou área agregada\n- Aumenta segurança sem expor posição exata\n- Funciona com presença live no mapa"
+      },
+      "response": []
+    },
+    {
+      "name": "7 - Compartilhar Localização - Desativado",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"visibilidadePerfil\": \"PUBLICA\",\n  \"bio\": \"TODAS\",\n  \"foto\": \"TODAS\",\n  \"telefone\": \"NINGUEM\",\n  \"idade\": \"TODAS\",\n  \"exibirAvaliacao\": true,\n  \"exibirConexoesComuns\": true,\n  \"exibirTrajetosCompartilhados\": true,\n  \"compartilharLocalizacaoImprecisa\": false\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/users/me/visibility-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "visibility-settings"
+          ]
+        },
+        "description": "DESATIVADO: compartilharLocalizacaoImprecisa = false\n\nEfeito:\n- Usuária NÃO aparece no mapa live\n- Posição não é compartilhada em tempo real\n- Ainda pode compartilhar rotas (controle separado)\n- Máxima privacidade de localização"
+      },
+      "response": []
+    },
+    {
+      "name": "8 - ERRO: Visibilidade Perfil Nula",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"visibilidadePerfil\": null,\n  \"bio\": \"AMIGAS\",\n  \"foto\": \"AMIGAS\",\n  \"telefone\": \"NINGUEM\",\n  \"idade\": \"AMIGAS\",\n  \"exibirAvaliacao\": true,\n  \"exibirConexoesComuns\": true,\n  \"exibirTrajetosCompartilhados\": false,\n  \"compartilharLocalizacaoImprecisa\": true\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/users/me/visibility-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "visibility-settings"
+          ]
+        },
+        "description": "ERRO ESPERADO: Visibilidade do perfil é nula.\nStatus esperado: 400 Bad Request\nMensagem: \"A visibilidade do perfil é obrigatória.\""
+      },
+      "response": []
+    },
+    {
+      "name": "9 - ERRO: Campo Bio Nulo",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"visibilidadePerfil\": \"RESTRITA\",\n  \"bio\": null,\n  \"foto\": \"AMIGAS\",\n  \"telefone\": \"NINGUEM\",\n  \"idade\": \"AMIGAS\",\n  \"exibirAvaliacao\": true,\n  \"exibirConexoesComuns\": true,\n  \"exibirTrajetosCompartilhados\": false,\n  \"compartilharLocalizacaoImprecisa\": true\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/users/me/visibility-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "visibility-settings"
+          ]
+        },
+        "description": "ERRO ESPERADO: Bio é nula.\nStatus esperado: 400 Bad Request\nMensagem: \"A visibilidade de bio é obrigatória.\""
+      },
+      "response": []
+    },
+    {
+      "name": "10 - ERRO: Campo Foto Nulo",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"visibilidadePerfil\": \"RESTRITA\",\n  \"bio\": \"AMIGAS\",\n  \"foto\": null,\n  \"telefone\": \"NINGUEM\",\n  \"idade\": \"AMIGAS\",\n  \"exibirAvaliacao\": true,\n  \"exibirConexoesComuns\": true,\n  \"exibirTrajetosCompartilhados\": false,\n  \"compartilharLocalizacaoImprecisa\": true\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/users/me/visibility-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "visibility-settings"
+          ]
+        },
+        "description": "ERRO ESPERADO: Foto é nula.\nStatus esperado: 400 Bad Request\nMensagem: \"A visibilidade de foto é obrigatória.\""
+      },
+      "response": []
+    },
+    {
+      "name": "11 - ERRO: Campo Telefone Nulo",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"visibilidadePerfil\": \"RESTRITA\",\n  \"bio\": \"AMIGAS\",\n  \"foto\": \"AMIGAS\",\n  \"telefone\": null,\n  \"idade\": \"AMIGAS\",\n  \"exibirAvaliacao\": true,\n  \"exibirConexoesComuns\": true,\n  \"exibirTrajetosCompartilhados\": false,\n  \"compartilharLocalizacaoImprecisa\": true\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/users/me/visibility-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "visibility-settings"
+          ]
+        },
+        "description": "ERRO ESPERADO: Telefone é nulo.\nStatus esperado: 400 Bad Request\nMensagem: \"A visibilidade de telefone é obrigatória.\""
+      },
+      "response": []
+    },
+    {
+      "name": "12 - ERRO: Campo Idade Nulo",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"visibilidadePerfil\": \"RESTRITA\",\n  \"bio\": \"AMIGAS\",\n  \"foto\": \"AMIGAS\",\n  \"telefone\": \"NINGUEM\",\n  \"idade\": null,\n  \"exibirAvaliacao\": true,\n  \"exibirConexoesComuns\": true,\n  \"exibirTrajetosCompartilhados\": false,\n  \"compartilharLocalizacaoImprecisa\": true\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/users/me/visibility-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "visibility-settings"
+          ]
+        },
+        "description": "ERRO ESPERADO: Idade é nula.\nStatus esperado: 400 Bad Request\nMensagem: \"A visibilidade de idade é obrigatória.\""
+      },
+      "response": []
+    },
+    {
+      "name": "13 - ERRO: Valor Enum Inválido (Bio)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"visibilidadePerfil\": \"RESTRITA\",\n  \"bio\": \"INVALIDO\",\n  \"foto\": \"AMIGAS\",\n  \"telefone\": \"NINGUEM\",\n  \"idade\": \"AMIGAS\",\n  \"exibirAvaliacao\": true,\n  \"exibirConexoesComuns\": true,\n  \"exibirTrajetosCompartilhados\": false,\n  \"compartilharLocalizacaoImprecisa\": true\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/users/me/visibility-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "visibility-settings"
+          ]
+        },
+        "description": "ERRO ESPERADO: Valor enum inválido para bio.\nStatus esperado: 400 Bad Request\nMensagem: \"Visibilidade de bio inválida.\"\n\nValores válidos: TODAS, AMIGAS, NINGUEM"
+      },
+      "response": []
+    },
+    {
+      "name": "14 - ERRO: Valor Enum Inválido (Perfil)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"visibilidadePerfil\": \"INVALIDO\",\n  \"bio\": \"AMIGAS\",\n  \"foto\": \"AMIGAS\",\n  \"telefone\": \"NINGUEM\",\n  \"idade\": \"AMIGAS\",\n  \"exibirAvaliacao\": true,\n  \"exibirConexoesComuns\": true,\n  \"exibirTrajetosCompartilhados\": false,\n  \"compartilharLocalizacaoImprecisa\": true\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/users/me/visibility-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "visibility-settings"
+          ]
+        },
+        "description": "ERRO ESPERADO: Valor enum inválido para visibilidade do perfil.\nStatus esperado: 400 Bad Request\nMensagem: \"Visibilidade de perfil inválida.\"\n\nValores válidos: PUBLICA, RESTRITA, PRIVADA"
+      },
+      "response": []
+    },
+    {
+      "name": "15 - ERRO: exibirAvaliacao Nulo",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"visibilidadePerfil\": \"RESTRITA\",\n  \"bio\": \"AMIGAS\",\n  \"foto\": \"AMIGAS\",\n  \"telefone\": \"NINGUEM\",\n  \"idade\": \"AMIGAS\",\n  \"exibirAvaliacao\": null,\n  \"exibirConexoesComuns\": true,\n  \"exibirTrajetosCompartilhados\": false,\n  \"compartilharLocalizacaoImprecisa\": true\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/users/me/visibility-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "visibility-settings"
+          ]
+        },
+        "description": "ERRO ESPERADO: exibirAvaliacao é nulo.\nStatus esperado: 400 Bad Request\nMensagem: \"Exibir avaliação é obrigatório.\""
+      },
+      "response": []
+    },
+    {
+      "name": "16 - ERRO: exibirConexoesComuns Nulo",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"visibilidadePerfil\": \"RESTRITA\",\n  \"bio\": \"AMIGAS\",\n  \"foto\": \"AMIGAS\",\n  \"telefone\": \"NINGUEM\",\n  \"idade\": \"AMIGAS\",\n  \"exibirAvaliacao\": true,\n  \"exibirConexoesComuns\": null,\n  \"exibirTrajetosCompartilhados\": false,\n  \"compartilharLocalizacaoImprecisa\": true\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/users/me/visibility-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "visibility-settings"
+          ]
+        },
+        "description": "ERRO ESPERADO: exibirConexoesComuns é nulo.\nStatus esperado: 400 Bad Request\nMensagem: \"Exibir conexões comuns é obrigatório.\""
+      },
+      "response": []
+    },
+    {
+      "name": "17 - ERRO: compartilharLocalizacaoImprecisa Nulo",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"visibilidadePerfil\": \"RESTRITA\",\n  \"bio\": \"AMIGAS\",\n  \"foto\": \"AMIGAS\",\n  \"telefone\": \"NINGUEM\",\n  \"idade\": \"AMIGAS\",\n  \"exibirAvaliacao\": true,\n  \"exibirConexoesComuns\": true,\n  \"exibirTrajetosCompartilhados\": false,\n  \"compartilharLocalizacaoImprecisa\": null\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/users/me/visibility-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "visibility-settings"
+          ]
+        },
+        "description": "ERRO ESPERADO: compartilharLocalizacaoImprecisa é nulo.\nStatus esperado: 400 Bad Request\nMensagem: \"Compartilhar localização imprecisa é obrigatório.\""
+      },
+      "response": []
+    },
+    {
+      "name": "18 - ERRO: Sem Token JWT (Não Autenticada)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/users/me/visibility-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "visibility-settings"
+          ]
+        },
+        "description": "ERRO ESPERADO: Requisição sem token JWT.\nStatus esperado: 401 Unauthorized"
+      },
+      "response": []
+    },
+    {
+      "name": "19 - ERRO: Token JWT Inválido",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer token_invalido_123456",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/users/me/visibility-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "visibility-settings"
+          ]
+        },
+        "description": "ERRO ESPERADO: Token JWT inválido ou expirado.\nStatus esperado: 401 Unauthorized"
+      },
+      "response": []
+    },
+    {
+      "name": "20 - Cenário Real: Usuária de Segurança Ativa",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"visibilidadePerfil\": \"RESTRITA\",\n  \"bio\": \"AMIGAS\",\n  \"foto\": \"AMIGAS\",\n  \"telefone\": \"NINGUEM\",\n  \"idade\": \"NINGUEM\",\n  \"exibirAvaliacao\": true,\n  \"exibirConexoesComuns\": false,\n  \"exibirTrajetosCompartilhados\": false,\n  \"compartilharLocalizacaoImprecisa\": true\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/users/me/visibility-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "visibility-settings"
+          ]
+        },
+        "description": "Cenário realista: Usuária com foco em segurança pessoal\n\nCaracterísticas:\n- Perfil RESTRITO (apenas amigas)\n- Bio e foto para amigas (reconhecimento)\n- Telefone NUNCA (segurança crítica)\n- Idade NUNCA (privacidade)\n- Avaliações visíveis (credibilidade)\n- Não mostra conexões comuns (sigilo)\n- Sem trajetos compartilhados (privacidade)\n- Localização imprecisa ATIVADA (aparecer no mapa com segurança)\n\nEsta configuração oferece segurança máxima mantendo presença social"
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

@@ -1,0 +1,772 @@
+{
+  "info": {
+    "_postman_id": "uc26-gerenciar-participantes-rota",
+    "name": "UC26 - Gerenciar Participantes da Rota",
+    "description": "Endpoints para gerenciar participantes de uma rota (listar, aprovar, recusar, remover e editar informações da rota)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Listar Participantes da Rota",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// Defina os valores abaixo conforme necessário",
+              "pm.environment.set('routeId', pm.environment.get('routeId') || 'route-id-aqui');"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code é 200', function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response é um array', function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(Array.isArray(jsonData)).to.be.true;",
+              "});",
+              "",
+              "pm.test('Participante possui campos esperados', function() {",
+              "    var jsonData = pm.response.json();",
+              "    if (jsonData.length > 0) {",
+              "        pm.expect(jsonData[0]).to.have.property('participacaoId');",
+              "        pm.expect(jsonData[0]).to.have.property('usuariaId');",
+              "        pm.expect(jsonData[0]).to.have.property('nome');",
+              "        pm.expect(jsonData[0]).to.have.property('status');",
+              "    }",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/routes/{{routeId}}/participants",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "routes",
+            "{{routeId}}",
+            "participants"
+          ]
+        },
+        "description": "Lista todos os participantes ativos (status NO_ROTA ou ACEITA) de uma rota. Apenas a administradora pode acessar este endpoint."
+      },
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer token-aqui",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/routes/route-id-aqui/participants",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "routes",
+                "route-id-aqui",
+                "participants"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"participacaoId\": \"participacao-1\",\n    \"usuariaId\": \"usuaria-1\",\n    \"nome\": \"Maria Silva\",\n    \"fotoPerfil\": \"https://...\",\n    \"ehAdmin\": false,\n    \"status\": \"NO_ROTA\"\n  },\n  {\n    \"participacaoId\": \"participacao-2\",\n    \"usuariaId\": \"usuaria-2\",\n    \"nome\": \"João Santos\",\n    \"fotoPerfil\": \"https://...\",\n    \"ehAdmin\": false,\n    \"status\": \"NO_ROTA\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "2. Listar Solicitações Pendentes",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code é 200', function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response é um array', function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(Array.isArray(jsonData)).to.be.true;",
+              "});",
+              "",
+              "pm.test('Solicitação possui status PENDENTE', function() {",
+              "    var jsonData = pm.response.json();",
+              "    if (jsonData.length > 0) {",
+              "        pm.expect(jsonData[0].status).to.eql('PENDENTE');",
+              "        // Salvar o ID da primeira solicitação para testes posteriores",
+              "        pm.environment.set('requestId', jsonData[0].participacaoId);",
+              "    }",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/routes/{{routeId}}/requests",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "routes",
+            "{{routeId}}",
+            "requests"
+          ]
+        },
+        "description": "Lista todas as solicitações pendentes (status PENDENTE) de entrada na rota. Apenas a administradora pode acessar este endpoint."
+      },
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer token-aqui",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/routes/route-id-aqui/requests",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "routes",
+                "route-id-aqui",
+                "requests"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"participacaoId\": \"participacao-pendente-1\",\n    \"usuariaId\": \"usuaria-pendente-1\",\n    \"nome\": \"Ana Costa\",\n    \"fotoPerfil\": \"https://...\",\n    \"ehAdmin\": false,\n    \"status\": \"PENDENTE\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "3. Aprovar Solicitação",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code é 200', function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Mensagem de aprovação correta', function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.mensagem).to.include('aprovada');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/routes/{{routeId}}/requests/{{requestId}}/approve",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "routes",
+            "{{routeId}}",
+            "requests",
+            "{{requestId}}",
+            "approve"
+          ]
+        },
+        "description": "Aprova uma solicitação de entrada na rota. Altera o status de PENDENTE para NO_ROTA. Apenas a administradora pode realizar esta ação."
+      },
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer token-aqui",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/routes/route-id-aqui/requests/request-id-aqui/approve",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "routes",
+                "route-id-aqui",
+                "requests",
+                "request-id-aqui",
+                "approve"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"mensagem\": \"Solicitação aprovada com sucesso\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "4. Recusar Solicitação",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code é 200', function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Mensagem de recusa correta', function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.mensagem).to.include('recusada');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/routes/{{routeId}}/requests/{{requestId}}/reject",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "routes",
+            "{{routeId}}",
+            "requests",
+            "{{requestId}}",
+            "reject"
+          ]
+        },
+        "description": "Recusa uma solicitação de entrada na rota. Altera o status de PENDENTE para RECUSADA. Apenas a administradora pode realizar esta ação."
+      },
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer token-aqui",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/routes/route-id-aqui/requests/request-id-aqui/reject",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "routes",
+                "route-id-aqui",
+                "requests",
+                "request-id-aqui",
+                "reject"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"mensagem\": \"Solicitação recusada com sucesso\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "5. Remover Participante",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code é 200', function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Mensagem de remoção correta', function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.mensagem).to.eql('Participante removida com sucesso');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/routes/{{routeId}}/participants/{{participantId}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "routes",
+            "{{routeId}}",
+            "participants",
+            "{{participantId}}"
+          ]
+        },
+        "description": "Remove um participante da rota. Altera o status para REMOVIDA. Apenas a administradora pode realizar esta ação. A administradora não pode remover a si mesma."
+      },
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer token-aqui",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/routes/route-id-aqui/participants/participant-id-aqui",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "routes",
+                "route-id-aqui",
+                "participants",
+                "participant-id-aqui"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"mensagem\": \"Participante removida com sucesso\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "6. Editar Rota",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code é 200', function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Mensagem de atualização correta', function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.mensagem).to.eql('Rota atualizada com sucesso');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"origemLatitude\": -23.550520,\n  \"origemLongitude\": -46.633309,\n  \"destinoLatitude\": -23.561414,\n  \"destinoLongitude\": -46.656139,\n  \"visibilidade\": \"ABERTA\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/routes/{{routeId}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "routes",
+            "{{routeId}}"
+          ]
+        },
+        "description": "Edita informações básicas da rota: coordenadas e visibilidade. Apenas a administradora pode realizar esta ação. As coordenadas são validadas e devem estar no intervalo correto."
+      },
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer token-aqui",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"origemLatitude\": -23.550520,\n  \"origemLongitude\": -46.633309,\n  \"destinoLatitude\": -23.561414,\n  \"destinoLongitude\": -46.656139,\n  \"visibilidade\": \"ABERTA\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/routes/route-id-aqui",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "routes",
+                "route-id-aqui"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"mensagem\": \"Rota atualizada com sucesso\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "7. Tentar Remover a Si Mesma (Erro)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code é 400', function() {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test('Mensagem de erro correta', function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.mensagem).to.eql('Você não pode remover a si mesma da rota');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/routes/{{routeId}}/participants/{{adminParticipantId}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "routes",
+            "{{routeId}}",
+            "participants",
+            "{{adminParticipantId}}"
+          ]
+        },
+        "description": "Tenta remover a administradora da rota (a si mesma). Deve retornar erro 400 com mensagem específica."
+      },
+      "response": [
+        {
+          "name": "Error - Cannot Remove Self",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer token-aqui",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/routes/route-id-aqui/participants/admin-participant-id-aqui",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "routes",
+                "route-id-aqui",
+                "participants",
+                "admin-participant-id-aqui"
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"mensagem\": \"Você não pode remover a si mesma da rota\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "8. Acesso Negado - Não Administradora (Erro)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code é 400', function() {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test('Mensagem de erro de permissão', function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.mensagem).to.include('administradora');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenNaoAdmin}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/routes/{{routeId}}/participants",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "routes",
+            "{{routeId}}",
+            "participants"
+          ]
+        },
+        "description": "Tenta acessar endpoints de gerenciamento com usuária que não é administradora. Deve retornar erro 400 com mensagem de permissão."
+      },
+      "response": [
+        {
+          "name": "Error - Access Denied",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer token-nao-admin",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/routes/route-id-aqui/participants",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "routes",
+                "route-id-aqui",
+                "participants"
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"mensagem\": \"Apenas a administradora da rota pode realizar esta ação\"\n}"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string",
+      "description": "URL base da API. Altere conforme o ambiente."
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string",
+      "description": "JWT token da usuária administradora da rota. Obtenha através do endpoint de autenticação."
+    },
+    {
+      "key": "tokenNaoAdmin",
+      "value": "",
+      "type": "string",
+      "description": "JWT token de uma usuária que NÃO é administradora da rota (para testar erros)."
+    },
+    {
+      "key": "routeId",
+      "value": "",
+      "type": "string",
+      "description": "ID da rota para testar os endpoints. Substitua por um ID válido."
+    },
+    {
+      "key": "requestId",
+      "value": "",
+      "type": "string",
+      "description": "ID da participação/solicitação PENDENTE. Será preenchido automaticamente pela requisição 2."
+    },
+    {
+      "key": "participantId",
+      "value": "",
+      "type": "string",
+      "description": "ID da participação de um participante a ser removido."
+    },
+    {
+      "key": "adminParticipantId",
+      "value": "",
+      "type": "string",
+      "description": "ID da participação da administradora (para testar erro de auto-remoção)."
+    }
+  ]
+}

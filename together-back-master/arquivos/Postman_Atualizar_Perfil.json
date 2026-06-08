@@ -1,0 +1,652 @@
+{
+  "info": {
+    "_postman_id": "atualizar-perfil-together",
+    "name": "TogetHER - Atualizar Perfil e Senha (UC05)",
+    "description": "Coleção de testes para validar a implementação de atualização de perfil e alteração de senha",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Atualizar Perfil - Sucesso",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 - Sucesso', function() {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Contém mensagem de sucesso', function() {",
+              "  var jsonData = pm.response.json();",
+              "  pm.expect(jsonData.mensagem).to.equal('Perfil atualizado com sucesso');",
+              "});",
+              "",
+              "pm.test('Response é um JSON válido', function() {",
+              "  pm.response.to.be.json;",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Ana Silva Santos\",\n  \"bio\": \"Apaixonada por aventuras e novas experiências\",\n  \"telefone\": \"(11) 98765-4321\",\n  \"fotoUrl\": \"https://example.com/fotos/ana-silva.jpg\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/usuaria/profile",
+          "protocol": "http",
+          "host": ["{{base_url}}"],
+          "path": ["usuaria", "profile"]
+        },
+        "description": "Atualiza todos os dados do perfil da usuária autenticada"
+      }
+    },
+    {
+      "name": "2. Atualizar Perfil - Apenas Nome",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 - Sucesso', function() {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Contém mensagem de sucesso', function() {",
+              "  var jsonData = pm.response.json();",
+              "  pm.expect(jsonData.mensagem).to.equal('Perfil atualizado com sucesso');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Maria da Silva\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/usuaria/profile",
+          "protocol": "http",
+          "host": ["{{base_url}}"],
+          "path": ["usuaria", "profile"]
+        },
+        "description": "Atualiza apenas o nome, deixando outros campos intactos"
+      }
+    },
+    {
+      "name": "3. Atualizar Perfil - Apenas Bio",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 - Sucesso', function() {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Contém mensagem de sucesso', function() {",
+              "  var jsonData = pm.response.json();",
+              "  pm.expect(jsonData.mensagem).to.equal('Perfil atualizado com sucesso');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bio\": \"Sou uma mulher independente que adora viajar e conhecer novas culturas\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/usuaria/profile",
+          "protocol": "http",
+          "host": ["{{base_url}}"],
+          "path": ["usuaria", "profile"]
+        },
+        "description": "Atualiza apenas a bio"
+      }
+    },
+    {
+      "name": "4. Atualizar Perfil - Apenas Telefone",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 - Sucesso', function() {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Contém mensagem de sucesso', function() {",
+              "  var jsonData = pm.response.json();",
+              "  pm.expect(jsonData.mensagem).to.equal('Perfil atualizado com sucesso');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"telefone\": \"(21) 99876-5432\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/usuaria/profile",
+          "protocol": "http",
+          "host": ["{{base_url}}"],
+          "path": ["usuaria", "profile"]
+        },
+        "description": "Atualiza apenas o telefone"
+      }
+    },
+    {
+      "name": "5. Atualizar Perfil - Apenas Foto",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 - Sucesso', function() {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Contém mensagem de sucesso', function() {",
+              "  var jsonData = pm.response.json();",
+              "  pm.expect(jsonData.mensagem).to.equal('Perfil atualizado com sucesso');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fotoUrl\": \"https://example.com/fotos/nova-foto-perfil.jpg\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/usuaria/profile",
+          "protocol": "http",
+          "host": ["{{base_url}}"],
+          "path": ["usuaria", "profile"]
+        },
+        "description": "Atualiza apenas a foto de perfil"
+      }
+    },
+    {
+      "name": "6. Atualizar Perfil - Campos Vazios (Erro)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 400 - Erro de validação', function() {",
+              "  pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test('Mensagem de erro correto', function() {",
+              "  var jsonData = pm.response.json();",
+              "  pm.expect(jsonData.mensagem).to.include('Dados inválidos');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"\",\n  \"bio\": \"\",\n  \"telefone\": \"\",\n  \"fotoUrl\": \"\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/usuaria/profile",
+          "protocol": "http",
+          "host": ["{{base_url}}"],
+          "path": ["usuaria", "profile"]
+        },
+        "description": "Valida que não é permitido enviar todos os campos vazios"
+      }
+    },
+    {
+      "name": "7. Atualizar Perfil - Nome Muito Curto (Erro)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 400 - Nome inválido', function() {",
+              "  pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test('Mensagem de erro de validação', function() {",
+              "  var jsonData = pm.response.json();",
+              "  pm.expect(jsonData.mensagem).to.include('Dados inválidos');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"AB\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/usuaria/profile",
+          "protocol": "http",
+          "host": ["{{base_url}}"],
+          "path": ["usuaria", "profile"]
+        },
+        "description": "Valida que nome precisa ter no mínimo 3 caracteres"
+      }
+    },
+    {
+      "name": "8. Atualizar Perfil - Sem Autenticação (Erro)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 401 - Não autenticado', function() {",
+              "  pm.response.to.have.status(401);",
+              "});",
+              "",
+              "pm.test('Response contém erro de autenticação', function() {",
+              "  var jsonData = pm.response.json();",
+              "  pm.expect(jsonData.message).to.include('Autenticação necessária');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Maria Silva\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/usuaria/profile",
+          "protocol": "http",
+          "host": ["{{base_url}}"],
+          "path": ["usuaria", "profile"]
+        },
+        "description": "Testa que o endpoint rejeita requisições sem JWT"
+      }
+    },
+    {
+      "name": "9. Alterar Senha - Sucesso",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 - Sucesso', function() {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Contém mensagem de sucesso', function() {",
+              "  var jsonData = pm.response.json();",
+              "  pm.expect(jsonData.mensagem).to.equal('Senha alterada com sucesso');",
+              "});",
+              "",
+              "pm.test('Response é um JSON válido', function() {",
+              "  pm.response.to.be.json;",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"senhaAtual\": \"senha123456\",\n  \"novaSenha\": \"NovaPassword2025!\",\n  \"confirmacaoSenha\": \"NovaPassword2025!\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/usuaria/change-password",
+          "protocol": "http",
+          "host": ["{{base_url}}"],
+          "path": ["usuaria", "change-password"]
+        },
+        "description": "Altera a senha da usuária autenticada com sucesso"
+      }
+    },
+    {
+      "name": "10. Alterar Senha - Senhas Diferentes (Erro)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 400 - Senhas diferentes', function() {",
+              "  pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test('Mensagem de erro correto', function() {",
+              "  var jsonData = pm.response.json();",
+              "  pm.expect(jsonData.mensagem).to.include('diferentes entre si');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"senhaAtual\": \"senha123456\",\n  \"novaSenha\": \"NovaPassword2025!\",\n  \"confirmacaoSenha\": \"DiferentePassword2025!\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/usuaria/change-password",
+          "protocol": "http",
+          "host": ["{{base_url}}"],
+          "path": ["usuaria", "change-password"]
+        },
+        "description": "Valida que nova senha e confirmação devem ser idênticas"
+      }
+    },
+    {
+      "name": "11. Alterar Senha - Nova Senha Muito Curta (Erro)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 400 - Senha muito curta', function() {",
+              "  pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test('Mensagem de erro sobre comprimento', function() {",
+              "  var jsonData = pm.response.json();",
+              "  pm.expect(jsonData.mensagem).to.include('8 caracteres');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"senhaAtual\": \"senha123456\",\n  \"novaSenha\": \"Curta1!\",\n  \"confirmacaoSenha\": \"Curta1!\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/usuaria/change-password",
+          "protocol": "http",
+          "host": ["{{base_url}}"],
+          "path": ["usuaria", "change-password"]
+        },
+        "description": "Valida que a nova senha precisa ter no mínimo 8 caracteres"
+      }
+    },
+    {
+      "name": "12. Alterar Senha - Senha Atual Incorreta (Erro)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 400 - Senha atual incorreta', function() {",
+              "  pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test('Mensagem de erro sobre senha atual', function() {",
+              "  var jsonData = pm.response.json();",
+              "  pm.expect(jsonData.mensagem).to.equal('Senha atual incorreta.');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"senhaAtual\": \"SenhaErrada123456\",\n  \"novaSenha\": \"NovaPassword2025!\",\n  \"confirmacaoSenha\": \"NovaPassword2025!\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/usuaria/change-password",
+          "protocol": "http",
+          "host": ["{{base_url}}"],
+          "path": ["usuaria", "change-password"]
+        },
+        "description": "Valida que a senha atual deve estar correta"
+      }
+    },
+    {
+      "name": "13. Alterar Senha - Campos Vazios (Erro)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 400 - Campos vazios', function() {",
+              "  pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test('Mensagem de erro de validação', function() {",
+              "  var jsonData = pm.response.json();",
+              "  pm.expect(jsonData.mensagem).to.include('Dados inválidos');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"senhaAtual\": \"\",\n  \"novaSenha\": \"\",\n  \"confirmacaoSenha\": \"\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/usuaria/change-password",
+          "protocol": "http",
+          "host": ["{{base_url}}"],
+          "path": ["usuaria", "change-password"]
+        },
+        "description": "Valida que campos vazios não são permitidos"
+      }
+    },
+    {
+      "name": "14. Alterar Senha - Sem Autenticação (Erro)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 401 - Não autenticado', function() {",
+              "  pm.response.to.have.status(401);",
+              "});",
+              "",
+              "pm.test('Response contém erro de autenticação', function() {",
+              "  var jsonData = pm.response.json();",
+              "  pm.expect(jsonData.message).to.include('Autenticação necessária');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"senhaAtual\": \"senha123456\",\n  \"novaSenha\": \"NovaPassword2025!\",\n  \"confirmacaoSenha\": \"NovaPassword2025!\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/usuaria/change-password",
+          "protocol": "http",
+          "host": ["{{base_url}}"],
+          "path": ["usuaria", "change-password"]
+        },
+        "description": "Testa que o endpoint rejeita requisições sem JWT"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "jwt_token",
+      "value": "seu_token_jwt_aqui",
+      "type": "string"
+    }
+  ]
+}

@@ -1,0 +1,529 @@
+{
+  "info": {
+    "name": "Notificações - Configuração",
+    "description": "Testes para a funcionalidade de configuração de notificações",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1 - Buscar Configurações Padrão",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/users/me/notification-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "notification-settings"
+          ]
+        },
+        "description": "Busca as configurações de notificação da usuária autenticada.\nSe não existir, retorna uma configuração padrão:\n- tipoAlerta: TODOS\n- raioAlcanceMetros: 5000\n- silenciarGrupos: false\n- silenciarContatos: false"
+      },
+      "response": []
+    },
+    {
+      "name": "2 - Atualizar para Tipo TODOS",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tipoAlerta\": \"TODOS\",\n  \"tiposPersonalizados\": null,\n  \"raioAlcanceMetros\": 3000,\n  \"silenciarGrupos\": false,\n  \"silenciarContatos\": false\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/users/me/notification-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "notification-settings"
+          ]
+        },
+        "description": "Atualiza a configuração para receber TODOS os tipos de alerta com raio de 3000 metros."
+      },
+      "response": []
+    },
+    {
+      "name": "3 - Atualizar para Tipo PERSONALIZADO",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tipoAlerta\": \"PERSONALIZADO\",\n  \"tiposPersonalizados\": [\"ASSALTO\", \"ASSEDIO\"],\n  \"raioAlcanceMetros\": 1500,\n  \"silenciarGrupos\": true,\n  \"silenciarContatos\": false\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/users/me/notification-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "notification-settings"
+          ]
+        },
+        "description": "Atualiza a configuração para tipo PERSONALIZADO, selecionando apenas ASSALTO e ASSEDIO.\nRaio: 1500 metros\nSilencia notificações de grupos, mas não de contatos."
+      },
+      "response": []
+    },
+    {
+      "name": "4 - Atualizar com Múltiplos Tipos Personalizados",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tipoAlerta\": \"PERSONALIZADO\",\n  \"tiposPersonalizados\": [\"ASSALTO\", \"ASSEDIO\", \"ILUMINACAO_PRECARIA\", \"FEMINICIDIO\"],\n  \"raioAlcanceMetros\": 5000,\n  \"silenciarGrupos\": false,\n  \"silenciarContatos\": true\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/users/me/notification-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "notification-settings"
+          ]
+        },
+        "description": "Atualiza com todos os 4 tipos de alerta disponíveis.\nRaio: 5000 metros\nSilencia notificações de contatos, mas não de grupos."
+      },
+      "response": []
+    },
+    {
+      "name": "5 - Atualizar para Tipo NENHUM",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tipoAlerta\": \"NENHUM\",\n  \"tiposPersonalizados\": null,\n  \"raioAlcanceMetros\": 5000,\n  \"silenciarGrupos\": true,\n  \"silenciarContatos\": true\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/users/me/notification-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "notification-settings"
+          ]
+        },
+        "description": "Desativa todas as notificações (tipo NENHUM).\nSilencia grupos e contatos."
+      },
+      "response": []
+    },
+    {
+      "name": "6 - Atualizar Raio Máximo (50000m)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tipoAlerta\": \"TODOS\",\n  \"tiposPersonalizados\": null,\n  \"raioAlcanceMetros\": 50000,\n  \"silenciarGrupos\": false,\n  \"silenciarContatos\": false\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/users/me/notification-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "notification-settings"
+          ]
+        },
+        "description": "Atualiza com raio máximo permitido: 50000 metros."
+      },
+      "response": []
+    },
+    {
+      "name": "7 - Atualizar Raio Mínimo (100m)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tipoAlerta\": \"TODOS\",\n  \"tiposPersonalizados\": null,\n  \"raioAlcanceMetros\": 100,\n  \"silenciarGrupos\": false,\n  \"silenciarContatos\": false\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/users/me/notification-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "notification-settings"
+          ]
+        },
+        "description": "Atualiza com raio mínimo permitido: 100 metros."
+      },
+      "response": []
+    },
+    {
+      "name": "8 - ERRO: Raio Inválido (Menor que 100)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tipoAlerta\": \"TODOS\",\n  \"tiposPersonalizados\": null,\n  \"raioAlcanceMetros\": 50,\n  \"silenciarGrupos\": false,\n  \"silenciarContatos\": false\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/users/me/notification-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "notification-settings"
+          ]
+        },
+        "description": "ERRO ESPERADO: Raio menor que 100 metros.\nResponosta esperada: 400 Bad Request\nMensagem: \"Raio mínimo é 100 metros\""
+      },
+      "response": []
+    },
+    {
+      "name": "9 - ERRO: Raio Inválido (Maior que 50000)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tipoAlerta\": \"TODOS\",\n  \"tiposPersonalizados\": null,\n  \"raioAlcanceMetros\": 60000,\n  \"silenciarGrupos\": false,\n  \"silenciarContatos\": false\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/users/me/notification-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "notification-settings"
+          ]
+        },
+        "description": "ERRO ESPERADO: Raio maior que 50000 metros.\nResponosta esperada: 400 Bad Request\nMensagem: \"Raio máximo é 50000 metros\""
+      },
+      "response": []
+    },
+    {
+      "name": "10 - ERRO: Tipo PERSONALIZADO Sem Tipos Selecionados",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tipoAlerta\": \"PERSONALIZADO\",\n  \"tiposPersonalizados\": [],\n  \"raioAlcanceMetros\": 5000,\n  \"silenciarGrupos\": false,\n  \"silenciarContatos\": false\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/users/me/notification-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "notification-settings"
+          ]
+        },
+        "description": "ERRO ESPERADO: Tipo PERSONALIZADO sem tipos selecionados.\nResponosta esperada: 400 Bad Request\nMensagem: \"Selecione pelo menos um tipo de alerta personalizado.\""
+      },
+      "response": []
+    },
+    {
+      "name": "11 - ERRO: Tipo de Alerta Nulo",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tipoAlerta\": null,\n  \"tiposPersonalizados\": null,\n  \"raioAlcanceMetros\": 5000,\n  \"silenciarGrupos\": false,\n  \"silenciarContatos\": false\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/users/me/notification-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "notification-settings"
+          ]
+        },
+        "description": "ERRO ESPERADO: Tipo de alerta nulo.\nResponsta esperada: 400 Bad Request\nMensagem: \"O tipo de alerta é obrigatório\""
+      },
+      "response": []
+    },
+    {
+      "name": "12 - ERRO: Raio Nulo",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tipoAlerta\": \"TODOS\",\n  \"tiposPersonalizados\": null,\n  \"raioAlcanceMetros\": null,\n  \"silenciarGrupos\": false,\n  \"silenciarContatos\": false\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/users/me/notification-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "notification-settings"
+          ]
+        },
+        "description": "ERRO ESPERADO: Raio de alcance nulo.\nResponta esperada: 400 Bad Request\nMensagem: \"O raio de alcance é obrigatório\""
+      },
+      "response": []
+    },
+    {
+      "name": "13 - ERRO: Sem Token (Não Autenticada)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/users/me/notification-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "notification-settings"
+          ]
+        },
+        "description": "ERRO ESPERADO: Requisição sem token JWT.\nResponta esperada: 401 Unauthorized"
+      },
+      "response": []
+    },
+    {
+      "name": "14 - ERRO: Token Inválido",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer token_invalido",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/users/me/notification-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "notification-settings"
+          ]
+        },
+        "description": "ERRO ESPERADO: Token JWT inválido.\nResposta esperada: 401 Unauthorized"
+      },
+      "response": []
+    },
+    {
+      "name": "15 - Atualizar Sistema Completo (Produção)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tipoAlerta\": \"PERSONALIZADO\",\n  \"tiposPersonalizados\": [\"ASSALTO\", \"FEMINICIDIO\"],\n  \"raioAlcanceMetros\": 2000,\n  \"silenciarGrupos\": false,\n  \"silenciarContatos\": false\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/users/me/notification-settings",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users",
+            "me",
+            "notification-settings"
+          ]
+        },
+        "description": "Configuração realista de produção:\n- Receber notificações de ASSALTO e FEMINICIDIO\n- Raio: 2000 metros\n- Não silenciar grupos e contatos\nOtimo para casos de segurança pessoal críticos."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

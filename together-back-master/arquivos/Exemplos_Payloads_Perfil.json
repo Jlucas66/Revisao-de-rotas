@@ -1,0 +1,139 @@
+{
+  "exemplos_requisicoes": {
+    "descricao": "Exemplos de payloads JSON para testar os endpoints de atualizar perfil e alterar senha",
+    
+    "atualizar_perfil": {
+      "endpoint": "PUT /usuaria/profile",
+      "autenticacao": "JWT obrigatório (Header: Authorization: Bearer {token})",
+      
+      "exemplo_1_sucesso_todos_campos": {
+        "nome": "Ana Silva Santos",
+        "bio": "Apaixonada por aventuras e novas experiências",
+        "telefone": "(11) 98765-4321",
+        "fotoUrl": "https://example.com/fotos/ana-silva.jpg"
+      },
+      
+      "exemplo_2_sucesso_apenas_nome": {
+        "nome": "Maria da Silva"
+      },
+      
+      "exemplo_3_sucesso_apenas_bio": {
+        "bio": "Sou uma mulher independente que adora viajar e conhecer novas culturas"
+      },
+      
+      "exemplo_4_sucesso_apenas_telefone": {
+        "telefone": "(21) 99876-5432"
+      },
+      
+      "exemplo_5_sucesso_apenas_foto": {
+        "fotoUrl": "https://example.com/fotos/perfil-novo.jpg"
+      },
+      
+      "exemplo_6_erro_campos_vazios": {
+        "nome": "",
+        "bio": "",
+        "telefone": "",
+        "fotoUrl": ""
+      },
+      
+      "exemplo_7_erro_nome_curto": {
+        "nome": "AB"
+      },
+      
+      "validacoes": {
+        "nome": "3-100 caracteres",
+        "bio": "até 500 caracteres",
+        "telefone": "até 20 caracteres",
+        "fotoUrl": "qualquer URL válida"
+      },
+      
+      "response_sucesso": {
+        "mensagem": "Perfil atualizado com sucesso"
+      },
+      
+      "responses_erro": {
+        "campos_vazios": "Dados inválidos. Verifique os campos informados.",
+        "nome_muito_curto": "Dados inválidos. O nome deve ter pelo menos 3 caracteres.",
+        "nome_muito_longo": "Dados inválidos. O nome não pode exceder 100 caracteres.",
+        "telefone_muito_longo": "Dados inválidos. O telefone não pode exceder 20 caracteres.",
+        "bio_muito_longa": "Dados inválidos. A bio não pode exceder 500 caracteres.",
+        "usuaria_inexistente": "Usuária não encontrada.",
+        "sem_autenticacao": "Autenticação necessária.",
+        "sem_token": {
+          "status": 401,
+          "message": "Autenticação necessária"
+        }
+      }
+    },
+    
+    "alterar_senha": {
+      "endpoint": "PUT /usuaria/change-password",
+      "autenticacao": "JWT obrigatório (Header: Authorization: Bearer {token})",
+      
+      "exemplo_1_sucesso": {
+        "senhaAtual": "senha123456",
+        "novaSenha": "NovaPassword2025!",
+        "confirmacaoSenha": "NovaPassword2025!"
+      },
+      
+      "exemplo_2_erro_senhas_diferentes": {
+        "senhaAtual": "senha123456",
+        "novaSenha": "NovaPassword2025!",
+        "confirmacaoSenha": "DiferentePassword2025!"
+      },
+      
+      "exemplo_3_erro_senha_curta": {
+        "senhaAtual": "senha123456",
+        "novaSenha": "Curta1!",
+        "confirmacaoSenha": "Curta1!"
+      },
+      
+      "exemplo_4_erro_senha_atual_incorreta": {
+        "senhaAtual": "SenhaErrada123",
+        "novaSenha": "NovaPassword2025!",
+        "confirmacaoSenha": "NovaPassword2025!"
+      },
+      
+      "exemplo_5_erro_campos_vazios": {
+        "senhaAtual": "",
+        "novaSenha": "",
+        "confirmacaoSenha": ""
+      },
+      
+      "validacoes": {
+        "senhaAtual": "obrigatória, deve ser a senha atual correta",
+        "novaSenha": "obrigatória, mínimo 8 caracteres",
+        "confirmacaoSenha": "obrigatória, deve ser idêntica à nova senha"
+      },
+      
+      "response_sucesso": {
+        "mensagem": "Senha alterada com sucesso"
+      },
+      
+      "responses_erro": {
+        "campos_vazios": "Dados inválidos. Verifique os campos informados.",
+        "senha_curta": "A nova senha deve ter pelo menos 8 caracteres.",
+        "senhas_diferentes": "Novas senhas diferentes entre si. Informe novamente as senhas.",
+        "senha_atual_incorreta": "Senha atual incorreta.",
+        "usuaria_inexistente": "Usuária não encontrada.",
+        "sem_autenticacao": "Autenticação necessária.",
+        "sem_token": {
+          "status": 401,
+          "message": "Autenticação necessária"
+        }
+      }
+    },
+    
+    "codigos_http": {
+      "200": "OK - Operação realizada com sucesso",
+      "400": "Bad Request - Dados inválidos ou erro de validação",
+      "401": "Unauthorized - JWT não fornecido ou inválido",
+      "500": "Internal Server Error - Erro do servidor"
+    },
+    
+    "headers_obrigatorios": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer {seu_jwt_token_aqui}"
+    }
+  }
+}

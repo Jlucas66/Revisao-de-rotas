@@ -1,0 +1,11 @@
+package br.com.together.model;
+
+public enum EventoChat {
+    PARTICIPANTE_ENTROU,
+    PARTICIPANTE_SAIU,
+    CONVITE_ACEITO,
+    PONTO_ENCONTRO_ATUALIZADO,
+    ROTA_ALTERADA,
+    ROTA_CANCELADA,
+    ROTA_FINALIZADA
+}
